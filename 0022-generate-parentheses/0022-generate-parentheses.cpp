@@ -1,29 +1,28 @@
 class Solution {
 private:
-void solve(vector<string> &ans,int n,string ou,int o, int c){
-    
-    if(ou.size()==2*n){
-        ans.push_back(ou);
+void solve(int n, vector<string> &ans,int o, int c,string &out){
+    if(out.size()==2*n){
+        ans.push_back(out);
         return;
     }
 
     if(o<n){
-        ou.push_back('(');
-        solve(ans,n,ou,o+1,c);
-        ou.pop_back();
+        out.push_back('(');
+        solve(n,ans,o+1,c,out);
+        out.pop_back();
     }
     if(c<o){
-        ou.push_back(')');
-        solve(ans,n,ou,o,c+1);
-        ou.pop_back();
+        out.push_back(')');
+        
+        solve(n,ans,o,c+1,out);
+        out.pop_back();
     }
-    
 }
 public:
     vector<string> generateParenthesis(int n) {
         vector<string> ans;
-        string ou="";
-        solve(ans,n,ou,0,0);
-        return ans;
+        string out="";
+         solve(n,ans,0,0,out);
+         return ans;
     }
 };
